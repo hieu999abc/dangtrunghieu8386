@@ -8,7 +8,7 @@ const mapping = {
   'Locket': ['Gold']
 };
 
-var MY_PURCHASE_DATE = "2006-06-03T10:10:14Z"; 
+var MY_PURCHASE_DATE = "2007-09-02T10:10:14Z"; 
 var MY_EXPIRES_DATE  = "9999-05-25T10:10:14Z";
 
 // ========= Xử lý dữ liệu ========= //
