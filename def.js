@@ -31,15 +31,15 @@
     tag: "LOCKET GOLD",
     tag_gradient: true,
     tag_style: "gold_gradient",
-    title: "Lên LocketGold rồi đó 😎",
+    title: "Lên Locket Gold rồi nha ✨",
     feature_set: [
       {
-        title: "Mày nhìn cái chó gì? ✨👀",
-        body: "Nhìn vào qr bên trên biết chưaaaa 💛",
+        title: "Gold thì free, còn cà phê thì chưa ☕💛",
+        body: "Quét QR bên trên ủng hộ mình chút động lực duy trì nhé!",
         imageURL: POPUP_IMAGE_URL
       }
     ],
-    primary_button_title: "Xong",
+    primary_button_title: "Nhận luôn",
     campaign: "locket_gold_welcome_v3",
     start_at: "2007-09-02T00:00:00",
     end_at: "2099-12-31T23:59:59",
