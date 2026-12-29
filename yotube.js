@@ -76,7 +76,7 @@
     vi: "Tiếng Việt",
     "zh-Hant": "中文（繁體）",
     "zh-Hans": "中文（简体）",
-    und: "@VirgilClyne"
+    und: "@dth2927"
   };
 
   const UPDATE_REQUIRED_NOTICE = {
