@@ -44,6 +44,13 @@
     SHORTS: "FEshorts"
   };
 
+  // YouTube InnerTube IconType enum mappings for topbar header logo replacement
+  const LOGO_ICON_MAP = {
+    158: 537,   // YOUTUBE_LOGO -> YOUTUBE_PREMIUM_LOGO
+    1144: 1146, // YOUTUBE_LOGO_CAIRO_PLACEHOLDER -> YOUTUBE_PREMIUM_LOGO_CAIRO_PLACEHOLDER
+    1145: 1147  // YOUTUBE_LOGO_CAIRO_PLACEHOLDER_DARK -> YOUTUBE_PREMIUM_LOGO_CAIRO_PLACEHOLDER_DARK
+  };
+
   // YouTube InnerTube internal setting IDs:
   // - 10135: General settings category where the PiP toggle lives
   // - 151:   Client setting enum ID for Picture-in-Picture (PiP)
@@ -3573,6 +3580,11 @@
             name: "guideSectionRenderer",
             kind: "message",
             T: () => GuideSectionRendererMessage
+        }, {
+            no: 123267149,
+            name: "mobileTopbarRenderer",
+            kind: "message",
+            T: () => MobileTopbarRendererMessage
         }])
     }
     create(e) {
@@ -3588,6 +3600,9 @@
                 case 117866661:
                     r.guideSectionRenderer = GuideSectionRendererMessage.internalBinaryRead(e, e.uint32(), n, r.guideSectionRenderer);
                     break;
+                case 123267149:
+                    r.mobileTopbarRenderer = MobileTopbarRendererMessage.internalBinaryRead(e, e.uint32(), n, r.mobileTopbarRenderer);
+                    break;
                 default:
                     let s = n.readUnknownField;
                     if (s === "throw") throw new globalThis.Error(`Unknown field ${a} (wire type ${o}) for ${this.typeName}`);
@@ -3599,11 +3614,129 @@
     }
     internalBinaryWrite(e, t, n) {
         e.guideSectionRenderer && GuideSectionRendererMessage.internalBinaryWrite(e.guideSectionRenderer, t.tag(117866661, WireType.LengthDelimited).fork(), n).join();
+        e.mobileTopbarRenderer && MobileTopbarRendererMessage.internalBinaryWrite(e.mobileTopbarRenderer, t.tag(123267149, WireType.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return i !== !1 && (i == !0 ? UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
     }
   }
   const ItemMessage = new ItemType();
+
+  class MobileTopbarRendererType extends MessageType {
+    constructor() {
+        super("youtube.response.guide.MobileTopbarRenderer", [{
+            no: 9,
+            name: "topbarLogo",
+            kind: "message",
+            T: () => TopbarLogoMessage
+        }])
+    }
+    create(e) {
+        let t = globalThis.Object.create(this.messagePrototype);
+        return e !== void 0 && reflectionMergePartial(this, t, e), t
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            c = e.pos + t;
+        for (; e.pos < c;) {
+            let [a, o] = e.tag();
+            switch (a) {
+                case 9:
+                    r.topbarLogo = TopbarLogoMessage.internalBinaryRead(e, e.uint32(), n, r.topbarLogo);
+                    break;
+                default:
+                    let s = n.readUnknownField;
+                    if (s === "throw") throw new globalThis.Error(`Unknown field ${a} (wire type ${o}) for ${this.typeName}`);
+                    let d = e.skip(o);
+                    s !== !1 && (s === !0 ? UnknownFieldHandler.onRead : s)(this.typeName, r, a, o, d)
+            }
+        }
+        return r
+    }
+    internalBinaryWrite(e, t, n) {
+        e.topbarLogo && TopbarLogoMessage.internalBinaryWrite(e.topbarLogo, t.tag(9, WireType.LengthDelimited).fork(), n).join();
+        let i = n.writeUnknownFields;
+        return i !== !1 && (i == !0 ? UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+  const MobileTopbarRendererMessage = new MobileTopbarRendererType();
+
+  class TopbarLogoType extends MessageType {
+    constructor() {
+        super("youtube.response.guide.TopbarLogo", [{
+            no: 95143705,
+            name: "topbarLogoRenderer",
+            kind: "message",
+            T: () => TopbarLogoRendererMessage
+        }])
+    }
+    create(e) {
+        let t = globalThis.Object.create(this.messagePrototype);
+        return e !== void 0 && reflectionMergePartial(this, t, e), t
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            c = e.pos + t;
+        for (; e.pos < c;) {
+            let [a, o] = e.tag();
+            switch (a) {
+                case 95143705:
+                    r.topbarLogoRenderer = TopbarLogoRendererMessage.internalBinaryRead(e, e.uint32(), n, r.topbarLogoRenderer);
+                    break;
+                default:
+                    let s = n.readUnknownField;
+                    if (s === "throw") throw new globalThis.Error(`Unknown field ${a} (wire type ${o}) for ${this.typeName}`);
+                    let d = e.skip(o);
+                    s !== !1 && (s === !0 ? UnknownFieldHandler.onRead : s)(this.typeName, r, a, o, d)
+            }
+        }
+        return r
+    }
+    internalBinaryWrite(e, t, n) {
+        e.topbarLogoRenderer && TopbarLogoRendererMessage.internalBinaryWrite(e.topbarLogoRenderer, t.tag(95143705, WireType.LengthDelimited).fork(), n).join();
+        let i = n.writeUnknownFields;
+        return i !== !1 && (i == !0 ? UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+  const TopbarLogoMessage = new TopbarLogoType();
+
+  class TopbarLogoRendererType extends MessageType {
+    constructor() {
+        super("youtube.response.guide.TopbarLogoRenderer", [{
+            no: 1,
+            name: "iconImage",
+            kind: "message",
+            T: () => IconMessage
+        }])
+    }
+    create(e) {
+        let t = globalThis.Object.create(this.messagePrototype);
+        return e !== void 0 && reflectionMergePartial(this, t, e), t
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            c = e.pos + t;
+        for (; e.pos < c;) {
+            let [a, o] = e.tag();
+            switch (a) {
+                case 1:
+                    r.iconImage = IconMessage.internalBinaryRead(e, e.uint32(), n, r.iconImage);
+                    break;
+                default:
+                    let s = n.readUnknownField;
+                    if (s === "throw") throw new globalThis.Error(`Unknown field ${a} (wire type ${o}) for ${this.typeName}`);
+                    let d = e.skip(o);
+                    s !== !1 && (s === !0 ? UnknownFieldHandler.onRead : s)(this.typeName, r, a, o, d)
+            }
+        }
+        return r
+    }
+    internalBinaryWrite(e, t, n) {
+        e.iconImage && IconMessage.internalBinaryWrite(e.iconImage, t.tag(1, WireType.LengthDelimited).fork(), n).join();
+        let i = n.writeUnknownFields;
+        return i !== !1 && (i == !0 ? UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+  const TopbarLogoRendererMessage = new TopbarLogoRendererType();
 
   class GuideSectionRendererType extends MessageType {
     constructor() {
@@ -6053,6 +6186,17 @@
             node.rendererItems.splice(i, 1);
             this.needProcess = true;
           }
+        }
+      });
+
+      // Replace topbar YouTube logo with YouTube Premium logo (158 -> 537, cairo placeholders 1144/1145 -> 1146/1147)
+      this.iterate(this.message, "topbarLogoRenderer", node => {
+        const iconImage = node.topbarLogoRenderer?.iconImage;
+        if (iconImage && LOGO_ICON_MAP[iconImage.iconType] !== undefined) {
+          const oldType = iconImage.iconType;
+          iconImage.iconType = LOGO_ICON_MAP[oldType];
+          this.needProcess = true;
+          client.log(`[PremiumLogo] Guide iconType ${oldType} -> ${iconImage.iconType}`);
         }
       });
       return this;
